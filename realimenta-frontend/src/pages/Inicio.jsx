@@ -1,14 +1,13 @@
 
 import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 function Inicio() {
 
-    const usuarioActual = JSON.parse(
-        sessionStorage.getItem('usuario') || 'null'
-    )
+    const { usuario } = useAuth()
 
-    const tipoUsuario = usuarioActual?.tipoUsuario
-    const nombreUsuario = usuarioActual?.nombre || 'Usuario'
+    const tipoUsuario = usuario?.tipoUsuario
+    const nombreUsuario = usuario?.nombre || 'Usuario'
 
     const esAdmin = tipoUsuario === 'ADMIN'
     const esDonante = tipoUsuario === 'DONANTE'
@@ -17,7 +16,6 @@ function Inicio() {
     return (
         <main className="inicio-dashboard">
 
-            {/* BIENVENIDA */}
             <section className="inicio-hero">
 
                 <div className="hero-contenido">
@@ -62,7 +60,6 @@ function Inicio() {
 
             </section>
 
-            {/* ACCESOS PRINCIPALES */}
             <section className="inicio-seccion">
 
                 <div className="inicio-titulo">
@@ -80,7 +77,6 @@ function Inicio() {
 
                 <div className="inicio-tarjetas">
 
-                    {/* ALIMENTOS */}
                     <Link to="/alimentos" className="inicio-tarjeta">
 
                         <div className="tarjeta-icono">🥬</div>
@@ -99,7 +95,6 @@ function Inicio() {
 
                     </Link>
 
-                    {/* DONACIONES */}
                     <Link to="/donaciones" className="inicio-tarjeta">
 
                         <div className="tarjeta-icono">🤝</div>
@@ -118,7 +113,6 @@ function Inicio() {
 
                     </Link>
 
-                    {/* SOLICITUDES */}
                     <Link to="/solicitudes" className="inicio-tarjeta">
 
                         <div className="tarjeta-icono">📋</div>
@@ -137,7 +131,6 @@ function Inicio() {
 
                     </Link>
 
-                    {/* USUARIOS: EXCLUSIVO ADMIN */}
                     {esAdmin && (
 
                         <Link to="/usuarios" className="inicio-tarjeta">
@@ -161,7 +154,6 @@ function Inicio() {
 
             </section>
 
-            {/* PROPÓSITO */}
             <section className="inicio-impacto">
 
                 <div>
@@ -182,7 +174,6 @@ function Inicio() {
 
             </section>
 
-            {/* PIE DE PÁGINA */}
             <footer className="inicio-footer">
 
                 <h3>ReAlimenta 🌱</h3>

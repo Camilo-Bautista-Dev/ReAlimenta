@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import api from '../services/api'
+import { useAuth } from '../context/AuthContext'
 
 function Login() {
 
@@ -12,7 +13,10 @@ function Login() {
 
     const navigate = useNavigate()
 
-    const iniciarSesion = async (e) => {
+    // Obtener la función de autenticación del contexto
+    const { iniciarSesion } = useAuth()
+
+    const iniciarSesionUsuario = async (e) => {
         e.preventDefault()
         setMensaje('')
         setCargando(true)
@@ -23,17 +27,15 @@ function Login() {
                 contrasena
             })
 
-            sessionStorage.setItem('token', respuesta.data.token)
+            const usuario = {
+                id: respuesta.data.id,
+                nombre: respuesta.data.nombre,
+                correo: respuesta.data.correo,
+                tipoUsuario: respuesta.data.tipoUsuario
+            }
 
-            sessionStorage.setItem(
-                'usuario',
-                JSON.stringify({
-                    id: respuesta.data.id,
-                    nombre: respuesta.data.nombre,
-                    correo: respuesta.data.correo,
-                    tipoUsuario: respuesta.data.tipoUsuario
-                })
-            )
+            // Guardar la sesión mediante Context API
+            iniciarSesion(usuario, respuesta.data.token)
 
             navigate('/')
 
@@ -81,7 +83,7 @@ function Login() {
 
             <section className="login-panel">
 
-                <form className="login-form" onSubmit={iniciarSesion}>
+                <form className="login-form" onSubmit={iniciarSesionUsuario}>
 
                     <div className="login-form-titulo">
                         <span>BIENVENIDO</span>

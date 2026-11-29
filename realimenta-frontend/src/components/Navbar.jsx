@@ -1,21 +1,19 @@
 
 import { NavLink, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 function Navbar() {
 
   const navigate = useNavigate()
 
-  const usuarioActual = JSON.parse(
-    sessionStorage.getItem('usuario') || 'null'
-  )
+  const { usuario, cerrarSesion } = useAuth()
 
-  const tipoUsuario = usuarioActual?.tipoUsuario
+  const tipoUsuario = usuario?.tipoUsuario
 
   const esAdmin = tipoUsuario === 'ADMIN'
 
-  const cerrarSesion = () => {
-    sessionStorage.removeItem('token')
-    sessionStorage.removeItem('usuario')
+  const salir = () => {
+    cerrarSesion()
     navigate('/login', { replace: true })
   }
 
@@ -51,7 +49,7 @@ function Navbar() {
         <button
           type="button"
           className="navbar-logout"
-          onClick={cerrarSesion}
+          onClick={salir}
         >
           Cerrar sesión
         </button>
@@ -63,4 +61,3 @@ function Navbar() {
 }
 
 export default Navbar
-

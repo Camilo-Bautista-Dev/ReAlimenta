@@ -33,6 +33,7 @@ out/
 # Configuración privada de Spring Boot
 **/src/main/resources/application.properties
 **/src/main/resources/application-*.properties
+!**/src/main/resources/application-render.properties
 
 # Archivos compilados
 *.class
