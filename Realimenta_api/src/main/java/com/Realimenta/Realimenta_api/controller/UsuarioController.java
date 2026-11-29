@@ -1,6 +1,4 @@
 
-
-
 package com.Realimenta.Realimenta_api.controller;
 
 import com.Realimenta.Realimenta_api.model.Usuario;
@@ -17,7 +15,10 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/usuarios")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+        "http://localhost:5173",
+        "http://localhost:5174"
+})
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
@@ -26,8 +27,7 @@ public class UsuarioController {
         this.usuarioService = usuarioService;
     }
 
-    // Registrar usuario: solamente ADMIN.
-    @PreAuthorize("hasRole('ADMIN')")
+    // Registro público de usuarios.
     @PostMapping
     public Usuario registrar(@Valid @RequestBody Usuario usuario) {
         return usuarioService.registrar(usuario);
