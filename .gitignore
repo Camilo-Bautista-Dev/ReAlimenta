@@ -1,0 +1,39 @@
+
+# Java y Spring Boot
+**/target/
+**/.mvn/wrapper/maven-wrapper.jar
+*.log
+
+# IntelliJ IDEA
+**/.idea/
+**/*.iml
+
+# Visual Studio Code
+.vscode/
+
+# React y Node
+**/node_modules/
+**/dist/
+**/build/
+
+# Variables de entorno y secretos
+**/.env
+**/.env.*
+!**/.env.example
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+# Archivos compilados de Java
+*.class
+
+# Carpetas de compilación
+bin/
+out/
+# Configuración privada de Spring Boot
+**/src/main/resources/application.properties
+**/src/main/resources/application-*.properties
+
+# Archivos compilados
+*.class
+**/target/
