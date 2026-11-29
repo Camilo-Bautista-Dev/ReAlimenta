@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: realimenta-frontend
+    runtime: static
+    buildCommand: cd realimenta-frontend && npm install && npm run build
+    staticPublishPath: realimenta-frontend/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
