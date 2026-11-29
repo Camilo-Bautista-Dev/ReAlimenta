@@ -1,8 +1,4 @@
-
 package com.Realimenta.Realimenta_api.config;
-
-import com.Realimenta.Realimenta_api.security.JwtAuthenticationFilte;
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -14,7 +10,6 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -31,40 +26,30 @@ public class SecurityConfig {
         this.jwtAuthenticationFilte = jwtAuthenticationFilter;
     }
 
-    // Codificador de contraseñas
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    // Configuración CORS para permitir la comunicación con React
+    // Configuración CORS
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
         CorsConfiguration configuracion = new CorsConfiguration();
 
-        configuracion.setAllowedOrigins(
+        configuracion.setAllowedOriginPatterns(
                 List.of(
-                        "http://localhost:5173",
-                        "http://localhost:5174"
+                        "http://localhost:*",
+                        "https://*.onrender.com"
                 )
         );
 
         configuracion.setAllowedMethods(
-                List.of(
-                        "GET",
-                        "POST",
-                        "PUT",
-                        "DELETE",
-                        "OPTIONS"
-                )
+                List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
         );
 
         configuracion.setAllowedHeaders(
-                List.of(
-                        "Authorization",
-                        "Content-Type"
-                )
+                List.of("Authorization", "Content-Type")
         );
 
         configuracion.setAllowCredentials(true);
@@ -77,7 +62,7 @@ public class SecurityConfig {
         return origen;
     }
 
-    // Configuración principal de Spring Security
+    // Configuración principal de seguridad
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
             throws Exception {
@@ -97,30 +82,36 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
-                        // Permitir solicitudes de verificación CORS
+                        // Permitir solicitudes CORS
                         .requestMatchers(
                                 HttpMethod.OPTIONS,
                                 "/**"
                         ).permitAll()
 
-                        // Permitir iniciar sesión sin autenticación
+                        // Permitir iniciar sesión
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/auth/login"
                         ).permitAll()
 
-                        // Permitir Swagger UI y documentación OpenAPI
+                        // Permitir registrar usuarios
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/usuarios"
+                        ).permitAll()
+
+                        // Permitir Swagger
                         .requestMatchers(
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
                                 "/v3/api-docs/**"
                         ).permitAll()
 
-                        // Todos los demás endpoints requieren JWT
+                        // Los demás endpoints requieren JWT
                         .anyRequest().authenticated()
                 )
 
-                // Filtro de autenticación JWT
+                // Filtro JWT
                 .addFilterBefore(
                         jwtAuthenticationFilte,
                         UsernamePasswordAuthenticationFilter.class

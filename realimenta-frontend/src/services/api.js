@@ -2,14 +2,12 @@
 import axios from 'axios'
 
 const api = axios.create({
-    baseURL: 'http://localhost:8080/api',
+    baseURL: 'https://realimenta-api-qnry.onrender.com/api',
 })
 
-// Interceptor: agrega el JWT automáticamente
-// a cada petición que se envía al backend.
+// Agrega el JWT automáticamente a cada petición.
 api.interceptors.request.use(
     (config) => {
-
         const token = sessionStorage.getItem('token')
 
         if (token) {
