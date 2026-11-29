@@ -1,4 +1,8 @@
+
 package com.Realimenta.Realimenta_api.config;
+
+import com.Realimenta.Realimenta_api.security.JwtAuthenticationFilte;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -22,8 +26,8 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilte jwtAuthenticationFilte;
 
-    public SecurityConfig(JwtAuthenticationFilte jwtAuthenticationFilter) {
-        this.jwtAuthenticationFilte = jwtAuthenticationFilter;
+    public SecurityConfig(JwtAuthenticationFilte jwtAuthenticationFilte) {
+        this.jwtAuthenticationFilte = jwtAuthenticationFilte;
     }
 
     @Bean
@@ -31,7 +35,6 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    // Configuración CORS
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
@@ -62,7 +65,6 @@ public class SecurityConfig {
         return origen;
     }
 
-    // Configuración principal de seguridad
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
             throws Exception {
@@ -82,36 +84,33 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
-                        // Permitir solicitudes CORS
                         .requestMatchers(
                                 HttpMethod.OPTIONS,
                                 "/**"
                         ).permitAll()
 
-                        // Permitir iniciar sesión
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/auth/login"
                         ).permitAll()
 
-                        // Permitir registrar usuarios
+                        // Registro público de usuarios
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/usuarios"
                         ).permitAll()
 
-                        // Permitir Swagger
+                        // Swagger público
                         .requestMatchers(
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
                                 "/v3/api-docs/**"
                         ).permitAll()
 
-                        // Los demás endpoints requieren JWT
+                        // Los demás endpoints requieren autenticación
                         .anyRequest().authenticated()
                 )
 
-                // Filtro JWT
                 .addFilterBefore(
                         jwtAuthenticationFilte,
                         UsernamePasswordAuthenticationFilter.class
