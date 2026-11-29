@@ -3,61 +3,60 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 function Navbar() {
+    const navigate = useNavigate()
+    const { usuario, cerrarSesion } = useAuth()
 
-  const navigate = useNavigate()
+    const tipoUsuario = (
+        usuario?.tipoUsuario ||
+        usuario?.rol ||
+        ''
+    ).toUpperCase()
 
-  const { usuario, cerrarSesion } = useAuth()
+    const esAdmin = tipoUsuario === 'ADMIN'
 
-  const tipoUsuario = usuario?.tipoUsuario
+    const salir = () => {
+        cerrarSesion()
+        navigate('/login', { replace: true })
+    }
 
-  const esAdmin = tipoUsuario === 'ADMIN'
+    return (
+        <header className="navbar">
+            <h1>ReAlimenta</h1>
 
-  const salir = () => {
-    cerrarSesion()
-    navigate('/login', { replace: true })
-  }
+            <nav>
+                <NavLink to="/" end>
+                    Inicio
+                </NavLink>
 
-  return (
-    <header className="navbar">
+                {esAdmin && (
+                    <NavLink to="/usuarios">
+                        Usuarios
+                    </NavLink>
+                )}
 
-      <h1>ReAlimenta</h1>
+                <NavLink to="/alimentos">
+                    Alimentos
+                </NavLink>
 
-      <nav>
+                <NavLink to="/donaciones">
+                    Donaciones
+                </NavLink>
 
-        <NavLink to="/" end>
-          Inicio
-        </NavLink>
+                <NavLink to="/solicitudes">
+                    Solicitudes
+                </NavLink>
 
-        {esAdmin && (
-          <NavLink to="/usuarios">
-            Usuarios
-          </NavLink>
-        )}
-
-        <NavLink to="/alimentos">
-          Alimentos
-        </NavLink>
-
-        <NavLink to="/donaciones">
-          Donaciones
-        </NavLink>
-
-        <NavLink to="/solicitudes">
-          Solicitudes
-        </NavLink>
-
-        <button
-          type="button"
-          className="navbar-logout"
-          onClick={salir}
-        >
-          Cerrar sesión
-        </button>
-
-      </nav>
-
-    </header>
-  )
+                <button
+                    type="button"
+                    className="navbar-logout"
+                    onClick={salir}
+                >
+                    Cerrar sesión
+                </button>
+            </nav>
+        </header>
+    )
 }
 
 export default Navbar
+
